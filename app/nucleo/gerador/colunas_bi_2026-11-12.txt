@@ -1,0 +1,38 @@
+# Nomes das 36 colunas da aba "DADOS BI" da planilha do BI de mpox, na ordem do arquivo, como estavam em 2026-11-12.
+# Só o cabeçalho; nenhum valor. Usado pelo gerador (que para se o cabeçalho da planilha for outro) e pelos testes.
+Notificação
+Municipio de Residência
+Classificação Final
+Idade
+Data Sintomas
+UF
+Sexo
+Febre
+Adenomegalia
+Erupção cutânea
+Cefaleia
+Dor nas costas
+Astenia/fraqueza
+Dor Muscular
+Conjuntivite
+Náusea/vômito
+Fotosensibilidade
+Suor/calafrios
+Dor de garganta
+Sinais hemorrágicos
+Artralgia
+Tosse
+Linfadenopatia generalizada
+Linfadenopatia localizada
+Lesão em mucosa
+Lesão genital/perianal
+Lesão oral
+Edema peniano
+Proctite
+Outros
+Orientação Sexual
+HIV Positivo
+Data de notificação
+IST
+IST 2
+IST 3

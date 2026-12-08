@@ -1,0 +1,19 @@
+# Como ler a exportação do e-SUS Sinan (mpox): em que coluna está cada dado que o gerador usa para ligar
+# as fichas e os exames à mesma pessoa, os formatos de data aceitos e as grafias de sexo. Cada lista traz os nomes de
+# coluna aceitos, em ordem de preferência. Só nomes de coluna e formatos: nenhum valor de registro.
+
+formatos_data = ["%d/%m/%Y", "%Y-%m-%d", "%Y%m%d", "%d%m%Y", "excel_serial"]
+
+[identificacao]
+cpf = ["NU_CPF", "CPF", "CO_CPF", "NR_CPF"]
+cns = ["NU_CARTAO_SUS", "ID_CNS_SUS", "NU_CNS", "CNS", "CARTAO_SUS", "CO_CNS"]
+nome = ["NO_NOME_PACIENT", "NO_NOME_PACIENTE", "NM_PACIENT", "NM_PACIENTE", "NO_PACIENTE", "NOME_PACIENTE", "NOME"]
+data_nascimento = ["DT_NASCIMENTO", "DT_NASC", "DATA_NASCIMENTO"]
+sexo = ["CS_SEXO", "TP_SEXO"]
+data_referencia_idade = ["DT_NOTIFIC", "DT_NOTIFICACAO", "DT_SIN_PRI"]
+registro = [["NU_NOTIFICACAO", "NU_NOTIFIC", "CO_NOTIFICACAO", "ID_NOTIFICACAO"]]
+validar_digito_cns = true
+
+[sexo_mapa]
+M = ["M", "1", "MASCULINO"]
+F = ["F", "2", "FEMININO"]

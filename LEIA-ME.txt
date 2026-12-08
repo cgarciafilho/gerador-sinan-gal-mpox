@@ -1,0 +1,131 @@
+GERADOR DA PLANILHA DO BI DE MPOX — versão @VERSAO@
+=====================================================
+
+O QUE FAZ
+Lê três arquivos do dia e monta a planilha do BI de mpox atualizada:
+  1. a exportação do e-SUS Sinan (mpox), em .csv ou .xlsx;
+  2. a exportação do GAL (exames de mpox), em .csv;
+  3. a planilha do BI como está hoje, baixada do Google em .xlsx (Arquivo > Fazer download > Microsoft Excel).
+A exportação do e-SUS deve trazer todas as notificações de mpox, como hoje, e não só as do ano corrente: uma linha da
+planilha cuja notificação não está na exportação sai pintada de lilás (número fora do e-SUS).
+
+Regra: o e-SUS é a base, o GAL completa e atualiza a classificação, a planilha do BI é o resultado.
+  - Só mexe nas linhas com Data de notificação de 2026 até o ano em que a rodada é feita: em 2026, as de 2026; em
+    2027, as de 2026 e de 2027; e assim por diante. As outras saem como entraram.
+  - Linha que já existe: nada muda, a não ser a Classificação Final de uma linha em investigação (ou em branco) quando
+    o e-SUS ou o GAL já trazem a classificação, e as células cujo valor mudou no e-SUS desde a rodada anterior.
+  - Linha com a Data de notificação em branco: se o número de notificação liga a uma ficha desses anos no e-SUS, o
+    programa preenche a data (célula em bege) e passa a tratar a linha como as demais. Se não liga (número repetido,
+    fora do e-SUS ou de ficha de outro ano), a linha sai como entrou e é listada no fim do CONFERIR, para preencher à mão.
+  - Data Sintomas em branco em linha desses anos: se a ficha do e-SUS tem a data, o programa preenche (célula em bege).
+    Se a ficha também não tem, ou a linha não pôde ser comparada com o e-SUS, a célula fica em branco, pintada de
+    marrom, e a linha entra na lista MARROM do CONFERIR, com as confirmadas primeiro, para conferir a ficha e
+    preencher à mão. Isso vale para linha antiga e para linha nova.
+  - Notificação do e-SUS desses anos que ainda não está na planilha entra como linha nova, no fim.
+  - Nenhuma linha é apagada. O que a equipe corrigiu à mão continua valendo.
+  - Tudo o que precisa ser conferido sai pintado, uma cor por situação, e explicado item a item em um arquivo de texto.
+
+O QUE NÃO FAZ
+  - Não altera a planilha do Google: grava arquivos novos no computador, e a equipe decide o que colar.
+  - Não envia nada pela internet. Não altera os três arquivos de entrada.
+  - Não instala nada no computador.
+
+COMO INSTALAR (uma vez)
+  1. Descompacte o zip em uma pasta do computador (por exemplo, na Área de Trabalho ou em Documentos).
+     Não precisa de senha de administrador.
+  2. Pronto. O programa é o arquivo gerar_bi_mpox.bat dentro da pasta.
+  Se o Windows mostrar "O Windows protegeu o computador", clique em "Mais informações" e em "Executar assim mesmo".
+  O pacote é só o Python (python.org) com as bibliotecas pandas e openpyxl; nada é instalado.
+
+COMO USAR (todo dia)
+  1. Baixe os três arquivos do dia (e-SUS, GAL e a planilha do BI do Google). Podem ficar na pasta Downloads.
+  2. Selecione os três (clique no primeiro, segure Ctrl e clique nos outros dois) e arraste os três juntos para cima
+     do arquivo gerar_bi_mpox.bat. A ordem e os nomes dos arquivos não importam: o programa reconhece cada um pelo
+     conteúdo e mostra na tela qual é qual.
+  3. Responda S ou N se o programa perguntar algo (veja PERGUNTAS, abaixo) e aguarde. Pode levar alguns minutos.
+  4. No fim aparece RESULTADO: OK e a pasta com as saídas se abre. Nela estão:
+       BI_mpox_completa_<data>.xlsx   as 36 colunas, linhas antigas na mesma posição, linhas novas no fim
+       BI_mpox_integra_<data>.xlsx    só as 6 colunas que o painel usa, mesmas linhas e mesma ordem
+       CONFERIR_<data>.txt            a legenda das cores e, item a item, o que conferir
+       registro_<data>.txt            o que o programa fez, só com contagens (é o arquivo a enviar se algo falhar)
+       espelho_<data>.json            a memória desta rodada (não apague; veja abaixo)
+  5. Abra o CONFERIR_<data>.txt, confira os itens pintados e leve a planilha para o Google como a equipe já faz.
+
+Se aparecer RESULTADO: NÃO GEROU, nada daquela rodada deve ser usado. A tela diz o motivo.
+
+PERGUNTAS QUE O PROGRAMA PODE FAZER
+  "É a primeira vez que o gerador roda para esta planilha?"
+      Aparece quando o programa não acha a memória de nenhuma rodada anterior. Responda S só na primeira vez de todas.
+      Se a equipe já rodou antes (neste ou em outro computador), responda N e veja OUTRO COMPUTADOR, abaixo.
+  "A planilha dessa rodada já foi colada na planilha do Google?"
+      Aparece quando já existe rodada de hoje. S: o programa faz uma rodada nova (com uma letra depois da data).
+      N: o programa refaz a rodada de hoje e substitui as saídas dela.
+
+A MEMÓRIA ENTRE RODADAS
+A cada rodada o programa guarda o que o e-SUS dizia naquele dia (arquivo espelho_<data>.json). Na rodada seguinte ele
+compara: se um valor mudou no e-SUS, a célula é atualizada (verde-água); se a planilha é diferente do e-SUS e o e-SUS
+não mudou, a célula só é pintada de amarelo, sem alteração. Sem a memória, nenhuma célula antiga é atualizada, fora a
+classificação em investigação e as datas em branco, que o programa preenche em qualquer rodada.
+As rodadas ficam na pasta BI_mpox, dentro da pasta do usuário do Windows (C:\Users\<seu usuário>\BI_mpox\rodadas),
+uma pasta por rodada. Ela fica fora da pasta do programa de propósito: trocar o programa por uma versão nova não
+apaga a memória. Não apague nem renomeie essas pastas.
+
+OUTRO COMPUTADOR
+A memória fica no computador em que a rodada foi feita. Para rodar em outro computador:
+  - copie para ele o arquivo espelho_<data>.json da última rodada (por pen drive ou pela pasta da equipe no Google
+    Drive) e arraste esse arquivo junto com os três do dia (quatro arquivos de uma vez).
+Se os computadores da equipe tiverem o "Google Drive para computador" (o Drive aparece como uma unidade no Explorador
+de Arquivos, em geral G:), dá para todos usarem a mesma pasta: crie, ao lado de gerar_bi_mpox.bat, um arquivo de texto
+chamado pasta_de_trabalho.txt com uma linha só, o caminho da pasta compartilhada (por exemplo
+G:\Drives compartilhados\Equipe\BI_mpox). O programa passa a gravar as rodadas e a memória lá.
+
+SIGILO
+As planilhas de saída, o CONFERIR e o espelho têm número de notificação e de requisição: uso interno da equipe, no
+mesmo cuidado dos arquivos de entrada. O registro_<data>.txt não tem dado de paciente (só contagens) e pode ser enviado.
+
+SE ALGO DER ERRADO
+  - "os arquivos arrastados não servem": a tela diz o que faltou ou sobrou. Confira se arrastou os três de uma vez e
+    se a planilha do BI foi baixada como .xlsx (com a aba "DADOS BI").
+  - "PAROU: ..." ou "ERRO: ...": nada foi gerado. Envie a quem lhe enviou o programa a linha que apareceu na tela ou o
+    arquivo registro_<data>_NAO_GEROU.txt (fica na pasta rodadas). Não envie os arquivos de entrada.
+  - A janela fecha sozinha ou nada acontece: confira se a pasta foi descompactada (não rode de dentro do zip).
+
+ATUALIZAR O PROGRAMA
+Descompacte a versão nova em outra pasta e passe a arrastar os arquivos para o gerar_bi_mpox.bat dela. As rodadas e a
+memória continuam onde estão. Se você criou o pasta_de_trabalho.txt, copie-o para a pasta nova. A pasta antiga do
+programa pode ser apagada.
+
+O QUE MUDOU NA VERSÃO 0.1.5 (08/12/2026)
+  - Virada do ano: até a versão 0.1.4 o programa só acompanhava as linhas com Data de notificação em 2026, e a partir
+    de 01/01/2027 as notificações novas deixariam de entrar. Agora ele acompanha as linhas de 2026 até o ano em que a
+    rodada é feita (o ano da data do computador). Em 2026 o resultado é o mesmo da versão 0.1.4.
+  - A memória das rodadas feitas com a versão 0.1.4 continua valendo: não é preciso começar de novo.
+  - Se a data do computador estiver antes de 2026, o programa para e avisa.
+
+O QUE MUDOU NA VERSÃO 0.1.4 (03/12/2026)
+  - Formato das datas: as datas escritas pelo programa (linhas novas e datas preenchidas) copiavam o formato da última
+    linha da planilha; quando a data dessa linha estava como texto ou a célula estava vazia, saíam no formato
+    aaaa-mm-dd h:mm:ss. Agora saem no formato de data mais usado na própria coluna. Nenhum valor muda.
+  - A tela ganhou a conferência A6 (datas das linhas novas no formato da coluna).
+
+O QUE MUDOU NA VERSÃO 0.1.3 (03/12/2026)
+  - Data Sintomas em branco na planilha: antes o programa só pintava de amarelo quando o e-SUS tinha a data, e não
+    dizia nada quando o e-SUS também não tinha. Agora ele preenche pela data do e-SUS (bege) e, quando não há data
+    para buscar, pinta a célula de marrom e lista a linha no CONFERIR. A tela e o começo do CONFERIR dizem quantas
+    linhas de 2026 estão sem a data e quantas delas são confirmadas.
+  - A cor bege passa a valer para as duas datas preenchidas pelo programa (notificação e sintomas).
+
+O QUE MUDOU NA VERSÃO 0.1.2 (03/12/2026)
+  - Linha lançada sem a Data de notificação deixava de ser vista pelo programa: a classificação não era atualizada.
+    Agora o programa preenche a data pelo e-SUS (bege) ou lista a linha no fim do CONFERIR.
+  - Testado com dados inventados no formato da exportação do e-SUS Sinan versão 2.5.0 (173 colunas): o resultado
+    é o mesmo do formato anterior.
+
+CONTEÚDO DO PACOTE
+  gerar_bi_mpox.bat   o programa (arraste os arquivos sobre ele)
+  LEIA-ME.txt         este arquivo
+  app\                código-fonte (Python), tabelas de municípios do IBGE e listas de rótulos aceitos
+  python\             Python @PYVER@ "embeddable" e as bibliotecas pandas, numpy e openpyxl
+
+Programa escrito com apoio de inteligência artificial; as regras foram definidas pela equipe de vigilância e a saída
+de cada rodada deve ser conferida pela equipe antes de ir ao painel.

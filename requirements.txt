@@ -1,0 +1,5 @@
+pandas==3.1.0
+numpy==2.5.4
+openpyxl==3.1.5
+# só para os testes
+pytest==9.2.0

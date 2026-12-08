@@ -1,0 +1,19 @@
+# Como ler a exportação do GAL (exames de mpox): em que coluna está cada dado que o gerador usa para ligar
+# as fichas e os exames à mesma pessoa, os formatos de data aceitos e as grafias de sexo. Cada lista traz os nomes de
+# coluna aceitos, em ordem de preferência. Só nomes de coluna e formatos: nenhum valor de registro.
+
+formatos_data = ["%d/%m/%Y", "%d/%m/%Y %H:%M", "%d/%m/%Y %H:%M:%S", "%Y-%m-%d", "%d-%m-%Y", "%Y%m%d", "excel_serial"]
+
+[identificacao]
+cpf = ["CPF do Paciente"]
+cns = ["CNS do Paciente"]
+nome = ["Paciente"]
+data_nascimento = ["Data de Nascimento"]
+sexo = ["Sexo"]
+data_referencia_idade = ["Data do 1º Sintomas", "Data da Coleta", "Data da Solicitação"]
+registro = [["Requisição"]]
+validar_digito_cns = true
+
+[sexo_mapa]
+M = ["MASCULINO", "M", "1"]
+F = ["FEMININO", "F", "2"]
