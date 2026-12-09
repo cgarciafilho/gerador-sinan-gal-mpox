@@ -7,6 +7,17 @@ precisa ser conferido pintado e explicado item a item.
 Versão 0.1.5. Desenvolvido para a vigilância de mpox da Secretaria da Saúde do Ceará (SESA-CE): os nomes das colunas
 da planilha, a lista de municípios e as grafias aceitas são os de lá.
 
+## Baixar o programa pronto (Windows)
+
+**[Baixar gerador_bi_mpox_v0.1.5.zip](https://github.com/cgarciafilho/gerador-sinan-gal-mpox/releases/download/v0.1.5/gerador_bi_mpox_v0.1.5.zip)**
+
+O zip já traz o Python e as bibliotecas de que o programa precisa: é descompactar e usar, sem instalar nada (veja
+[Como usar no Windows, sem instalar nada](#como-usar-no-windows-sem-instalar-nada)). Todas as versões publicadas ficam
+na página [Releases](https://github.com/cgarciafilho/gerador-sinan-gal-mpox/releases).
+
+Atenção: o botão verde **Code → Download ZIP** desta página baixa só o código-fonte, sem o Python e sem as bibliotecas.
+Para usar o programa, baixe pelo link acima.
+
 ## O que entra
 
 1. a exportação do **e-SUS Sinan** (mpox), em `.csv` ou `.xlsx`;
@@ -214,7 +225,8 @@ número de notificação e de requisição e devem ser tratados com o mesmo cuid
 
 ## Como usar no Windows, sem instalar nada
 
-1. Monte o pacote (seção "Montar o pacote do Windows") ou receba o zip pronto de quem mantém o programa.
+1. Baixe o zip pronto (seção [Baixar o programa pronto](#baixar-o-programa-pronto-windows)). Quem preferir pode montar o
+   mesmo pacote a partir do código (seção "Montar o pacote do Windows").
 2. Descompacte o zip em qualquer pasta. Não precisa de senha de administrador.
 3. Selecione os três arquivos do dia e arraste os três juntos sobre `gerar_bi_mpox.bat`. A ordem e os nomes não
    importam: o programa reconhece cada arquivo pelo conteúdo.
@@ -252,7 +264,14 @@ virada do ano, leiautes de 150 e de 173 colunas da exportação, e que nenhum va
 ```
 
 Baixa o Python "embeddable" de python.org (com o sha256 conferido) e as bibliotecas do PyPI, junta a pasta `app/` e
-grava `dist/gerador_bi_mpox_v<versão>.zip`. Roda em Linux ou no WSL.
+grava `dist/gerador_bi_mpox_v<versão>.zip`. Roda em Linux ou no WSL. O zip publicado em Releases é montado assim.
+
+O pacote leva, além do programa (`app/`, o `.bat` e o `LEIA-ME.txt`), a pasta `python/` com programas de terceiros,
+cada um sob a própria licença, sem alteração: o Python para Windows distribuído por python.org (licença em
+`python/LICENSE.txt`) e as bibliotecas pandas, numpy e openpyxl com as bibliotecas de que elas dependem (et_xmlfile,
+python-dateutil e tzdata), nas versões fixadas em `build_windows_zip.sh`; a licença de cada biblioteca está na pasta
+`.dist-info` dela, em `python/Lib/site-packages/`. A licença MIT deste repositório vale para o programa, não para
+esses componentes.
 
 ## Limites
 
