@@ -61,6 +61,26 @@ Antes de dar a rodada como boa, o programa confere a saída contra a planilha de
 célula alterada fora dos anos acompanhados, número de notificação intacto, alterações iguais às que ele declarou). Se
 uma conferência reprova, nada daquela rodada fica com nome utilizável.
 
+## Cores da planilha
+
+O programa pinta as duas planilhas de saída com uma cor por situação; são 11. O `CONFERIR_<data>.txt` traz a mesma legenda, com o número de itens de cada cor e a lista deles.
+
+| Cor | O que é pintado | O que significa |
+|---|---|---|
+| **verde** | a linha inteira | Linha nova, incluída pelo gerador: notificação do e-SUS que ainda não estava na planilha. Conferir e, se estiver certo, não precisa fazer nada. |
+| **azul** | a célula | Classificação Final atualizada pelo gerador: a linha estava em investigação (ou em branco) e o GAL ou o e-SUS já trazem a classificação. |
+| **verde-água** | a célula | Célula atualizada pelo gerador porque o valor no e-SUS mudou desde a rodada anterior. |
+| **bege** | a célula | Data de notificação ou Data Sintomas estava em branco na planilha e foi preenchida pelo gerador com a data do e-SUS. Conferir. |
+| **marrom** | a célula | Data Sintomas em branco em linha do ano, sem data que o gerador pudesse buscar no e-SUS. A linha fica fora do que conta o ano pela data de início dos sintomas. Conferir a ficha e preencher à mão; as confirmadas vêm primeiro na lista. |
+| **amarelo** | a célula | Célula diferente do e-SUS. NÃO foi alterada (o que já estava na planilha vale). Conferir qual dos dois está certo. |
+| **vermelho** | a célula | Classificação Final da planilha contradiz o resultado do GAL para a pessoa. NÃO foi alterada. Conferir e corrigir à mão, se for o caso. |
+| **laranja** | a célula do número (na planilha de 6 colunas, a linha inteira) | Número de notificação repetido na planilha (duas ou mais linhas com o mesmo número). Nada foi alterado nem removido. |
+| **lilás** | a célula do número (na planilha de 6 colunas, a linha inteira) | Número de notificação que não está na exportação do e-SUS (excluído na origem, digitado errado ou de outro agravo). Nada foi alterado. |
+| **cinza** | a célula do número (na planilha de 6 colunas, a linha inteira) | Segunda ficha da mesma pessoa em até 90 dias de outra ficha (pela regra, ficaria só a mais antiga). A linha foi mantida. |
+| **rosa** | a célula | Rótulo que o gerador não reconheceu (grafia fora da lista) ou valor que ele não soube escrever. A célula não foi comparada; conferir à mão. |
+
+A planilha de 6 colunas é a `BI_mpox_integra_<data>.xlsx`.
+
 ## Modelo dos três arquivos de entrada
 
 O programa reconhece cada arquivo pelo conteúdo, não pelo nome. Em todos, a primeira linha é o cabeçalho e cada linha seguinte é um registro. No e-SUS e no GAL, maiúsculas, acentos, espaços e sublinhados não fazem diferença nos nomes de coluna, colunas a mais são ignoradas e a ordem das colunas é livre. Na planilha do BI, o cabeçalho é fixo.
